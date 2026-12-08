@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Temperature Converter
 
-# Run and deploy your AI Studio app
+A lightweight browser-based tool for converting temperatures between Celsius, Fahrenheit and Kelvin.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/70fb6bba-3141-4dd0-ae97-20af32fe2c74
+- Convert between Celsius, Fahrenheit and Kelvin.
+- Display all three temperature values together.
+- Validate numeric input.
+- Prevent temperatures below absolute zero.
+- Responsive layout for desktop and mobile.
+- Reset the converter with one click.
+
+## Built With
+
+- HTML5
+- CSS3
+- JavaScript (ES6)
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+1. Download or clone the project.
+2. Open the project folder.
+3. Start a local development server, or open `index.html` in a browser.
 
+## Project Structure
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- `index.html` – Page structure and content.
+- `style.css` – Layout, styling and responsive design.
+- `script.js` – Temperature conversion and validation logic.
