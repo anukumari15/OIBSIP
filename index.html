@@ -1,853 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NOVA – Modern Digital Agency</title>
+    <title>Temperature Converter – Celsius, Fahrenheit &amp; Kelvin</title>
     <meta
       name="description"
-      content="NOVA is a modern digital agency crafting high-converting websites, memorable brand identities, and results-driven digital marketing experiences."
+      content="Convert temperatures between Celsius, Fahrenheit and Kelvin with this free, accurate and easy-to-use online temperature converter."
     />
-    <meta property="og:title" content="NOVA – Modern Digital Agency" />
+    <meta property="og:title" content="Temperature Converter – Celsius, Fahrenheit &amp; Kelvin" />
     <meta
       property="og:description"
-      content="We help ambitious brands build beautiful websites, powerful identities, and digital experiences that drive real growth."
+      content="Convert temperatures between Celsius, Fahrenheit and Kelvin with this free, accurate and easy-to-use online temperature converter."
     />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Google Fonts: Poppins (Display/Headings) & Plus Jakarta Sans (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#0a1020" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M16 6a3 3 0 0 0-3 3v9.17a5 5 0 1 0 6 0V9a3 3 0 0 0-3-3Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%233b82f6'/%3E%3Cline x1='16' y1='13' x2='16' y2='20' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
-
-    <!-- External Stylesheet (Pure CSS3, Zero JavaScript) -->
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-
   <body>
-    <!-- Skip Link for Keyboard Accessibility -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <!-- ===================================================================
-         1. STICKY NAVIGATION BAR (Pure CSS Responsive Toggle)
-         =================================================================== -->
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <!-- Zone 1: Brand Wordmark -->
-        <a href="#home" class="brand-logo" aria-label="NOVA Home">
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-icon" aria-hidden="true">
           <svg
-            class="brand-mark"
             width="28"
             height="28"
-            viewBox="0 0 28 28"
+            viewBox="0 0 24 24"
             fill="none"
-            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            <rect width="28" height="28" rx="7" fill="#101828" />
-            <path
-              d="M8.5 19.5V8.5L19.5 19.5V8.5"
-              stroke="#FFFFFF"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <circle cx="19.5" cy="8.5" r="2.2" fill="#4169E1" />
+            <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+            <circle cx="12" cy="18" r="1.25" fill="currentColor" stroke="none" />
+            <path d="M12 11v6" />
           </svg>
-          <span class="brand-name">NOVA</span>
-        </a>
-
-        <!-- Pure CSS Mobile Menu Toggle (No JavaScript Required) -->
-        <input
-          type="checkbox"
-          id="nav-toggle"
-          class="nav-toggle"
-          aria-label="Toggle navigation menu"
-        />
-        <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </label>
-
-        <!-- Zone 2: Primary Navigation Links -->
-        <nav class="primary-nav" aria-label="Primary Navigation">
-          <ul class="nav-list">
-            <li><a href="#home" class="nav-link">Home</a></li>
-            <li><a href="#services" class="nav-link">Services</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-          </ul>
-          <!-- Mobile-only CTA inside dropdown -->
-          <div class="nav-mobile-action">
-            <a href="#contact" class="btn btn-primary btn-full">Get Started</a>
-          </div>
-        </nav>
-
-        <!-- Zone 3: Desktop Primary Action -->
-        <div class="header-action">
-          <a href="#contact" class="btn btn-primary">Get Started</a>
         </div>
-      </div>
-    </header>
+        <h1 class="site-title">Temperature Converter</h1>
+        <p class="site-subtitle">
+          Convert temperatures between Celsius, Fahrenheit and Kelvin.
+        </p>
+      </header>
 
-    <!-- ===================================================================
-         MAIN CONTENT
-         =================================================================== -->
-    <main id="main-content">
-      <!-- =================================================================
-           2. HERO SECTION
-           ================================================================= -->
-      <section class="hero-section" id="home" aria-labelledby="hero-heading">
-        <div class="container">
-          <div class="hero-grid">
-            <!-- Left Column: Editorial Messaging & Actions -->
-            <div class="hero-content">
-              <p class="editorial-meta">
-                <span>Web Design</span>
-                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                <span>Brand Identity</span>
-                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                <span>Digital Marketing</span>
-              </p>
+      <main class="converter-main">
+        <section class="converter-card" aria-labelledby="converter-heading">
+          <h2 id="converter-heading" class="sr-only">Temperature Conversion Tool</h2>
 
-              <h1 id="hero-heading" class="hero-title">
-                Transform Your Ideas Into Digital Experiences.
-              </h1>
-
-              <p class="hero-subtitle">
-                We help ambitious brands build beautiful websites, powerful
-                identities, and digital experiences that drive real growth.
-              </p>
-
-              <div class="hero-actions">
-                <a href="#services" class="btn btn-primary btn-lg">
-                  Explore Our Services
-                  <svg
-                    class="btn-arrow"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </a>
-                <a href="#contact" class="btn btn-outline btn-lg">
-                  Let&rsquo;s Talk
-                </a>
+          <form id="converter-form" class="converter-form" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="temperature-input" class="field-label">Temperature Input</label>
+                <div class="input-wrapper">
+                  <input
+                    id="temperature-input"
+                    name="temperature"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Enter temperature value"
+                    aria-describedby="validation-message"
+                    aria-invalid="false"
+                    required
+                  />
+                  <span id="input-unit-affix" class="input-unit-affix" aria-hidden="true">°C</span>
+                </div>
               </div>
-            </div>
 
-            <!-- Right Column: Editorial Studio Visual Composition -->
-            <div class="hero-visual">
-              <div class="hero-visual-accent" aria-hidden="true"></div>
-              <figure class="hero-media-frame">
-                <img
-                  src="/src/assets/images/hero_nova_studio_1795871940244.jpg"
-                  alt="Minimalist NOVA digital agency studio desk with a laptop displaying a clean modern web interface in deep navy and electric blue"
-                  class="hero-media-img"
-                  referrerpolicy="no-referrer"
-                />
-              </figure>
-            </div>
-          </div>
-
-          <!-- Full-Width Quantified Proof Strip -->
-          <div class="proof-strip" aria-label="Agency impact metrics">
-            <div class="proof-item">
-              <p class="proof-value">140+</p>
-              <p class="proof-label">Digital platforms shipped since 2020</p>
-            </div>
-            <div class="proof-item">
-              <p class="proof-value">+64%</p>
-              <p class="proof-label">Average qualified lead lift in 6 months</p>
-            </div>
-            <div class="proof-item">
-              <p class="proof-value">98%</p>
-              <p class="proof-label">Client retention across annual retainers</p>
-            </div>
-            <div class="proof-item">
-              <p class="proof-value">18</p>
-              <p class="proof-label">International web &amp; identity awards</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           3. SERVICES SECTION ("What We Do")
-           ================================================================= -->
-      <section
-        class="services-section"
-        id="services"
-        aria-labelledby="services-heading"
-      >
-        <div class="container">
-          <div class="section-header section-header-split">
-            <div class="section-header-main">
-              <p class="section-kicker">Our Capabilities</p>
-              <h2 id="services-heading" class="section-title">What We Do</h2>
-            </div>
-            <p class="section-intro">
-              Focused, senior-led disciplines engineered to turn digital
-              touchpoints into lasting competitive advantage.
-            </p>
-          </div>
-
-          <!-- Asymmetric 3-Card Bento Grid -->
-          <div class="services-bento">
-            <!-- Service Card 01: Web Design (Marquee Featured Card) -->
-            <article class="service-card service-card-featured">
-              <div class="service-card-top">
-                <div class="service-head-row">
-                  <div class="service-icon-box service-icon-light" aria-hidden="true">
+              <div class="field-group">
+                <label for="unit-select" class="field-label">Select Input Unit</label>
+                <div class="select-wrapper">
+                  <select id="unit-select" name="unit" aria-label="Select Input Unit">
+                    <option value="celsius" selected>Celsius (°C)</option>
+                    <option value="fahrenheit">Fahrenheit (°F)</option>
+                    <option value="kelvin">Kelvin (K)</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
                     <svg
-                      width="24"
-                      height="24"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="none"
-                    >
-                      <rect
-                        x="3"
-                        y="4"
-                        width="18"
-                        height="16"
-                        rx="3"
-                        stroke="#4169E1"
-                        stroke-width="1.8"
-                      />
-                      <path
-                        d="M3 9H21"
-                        stroke="#4169E1"
-                        stroke-width="1.8"
-                      />
-                      <path
-                        d="M9 9V20"
-                        stroke="#4169E1"
-                        stroke-width="1.8"
-                      />
-                    </svg>
-                  </div>
-                  <span class="service-index">01</span>
-                </div>
-
-                <h3 class="service-title">Web Design</h3>
-                <p class="service-description">
-                  Beautiful, user-friendly, responsive websites.
-                </p>
-                <p class="service-scope">
-                  <span>Responsive Architecture</span>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>Design Systems</span>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>Conversion UX</span>
-                </p>
-              </div>
-
-              <figure class="service-showcase">
-                <img
-                  src="/src/assets/images/service_web_design_1795871942614.jpg"
-                  alt="Laptop displaying a modern agency website design grid on a travertine surface"
-                  class="service-showcase-img"
-                  referrerpolicy="no-referrer"
-                />
-              </figure>
-            </article>
-
-            <!-- Service Card 02: Branding & Identity (Soft Lavender Accent Card) -->
-            <article class="service-card service-card-lavender">
-              <div class="service-head-row">
-                <div class="service-icon-box service-icon-white" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <circle
-                      cx="9.5"
-                      cy="12"
-                      r="5.5"
-                      stroke="#101828"
-                      stroke-width="1.8"
-                    />
-                    <circle
-                      cx="14.5"
-                      cy="12"
-                      r="5.5"
-                      stroke="#4169E1"
-                      stroke-width="1.8"
-                    />
-                  </svg>
-                </div>
-                <span class="service-index">02</span>
-              </div>
-
-              <h3 class="service-title">Branding &amp; Identity</h3>
-              <p class="service-description">
-                Unique brand identities that make businesses memorable.
-              </p>
-
-              <!-- Pure CSS Visual Swatch System -->
-              <div class="brand-visual-bar" aria-hidden="true">
-                <span class="swatch swatch-navy"></span>
-                <span class="swatch swatch-blue"></span>
-                <span class="swatch swatch-white"></span>
-                <span class="swatch-specimen">Aa</span>
-              </div>
-
-              <p class="service-scope">
-                <span>Logo &amp; Marks</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Visual Guidelines</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Art Direction</span>
-              </p>
-            </article>
-
-            <!-- Service Card 03: Digital Marketing (Deep Navy Contrast Card) -->
-            <article class="service-card service-card-navy">
-              <div class="service-head-row">
-                <div class="service-icon-box service-icon-navy" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 17L9.5 11.5L13.5 15L20 7.5"
-                      stroke="#E9E7FF"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M15.5 7.5H20V12"
-                      stroke="#4169E1"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </div>
-                <span class="service-index service-index-dark">03</span>
-              </div>
-
-              <h3 class="service-title service-title-light">Digital Marketing</h3>
-              <p class="service-description service-description-light">
-                Creative strategies that help businesses grow online.
-              </p>
-
-              <!-- Pure CSS Architectural Growth Bars -->
-              <div class="growth-visual" aria-hidden="true">
-                <span class="growth-bar bar-1"></span>
-                <span class="growth-bar bar-2"></span>
-                <span class="growth-bar bar-3"></span>
-                <span class="growth-bar bar-4"></span>
-                <span class="growth-bar bar-5"></span>
-              </div>
-
-              <p class="service-scope service-scope-light">
-                <span>Search Strategy</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Paid Acquisition</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Analytics</span>
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           4. ABOUT SECTION ("Why Choose NOVA?")
-           ================================================================= -->
-      <section class="about-section" id="about" aria-labelledby="about-heading">
-        <div class="container">
-          <div class="about-grid">
-            <!-- Left Column: Editorial Studio Photograph -->
-            <div class="about-visual">
-              <figure class="about-media-frame">
-                <img
-                  src="/src/assets/images/about_nova_atelier_1795871941154.jpg"
-                  alt="NOVA designers reviewing printed typography grids and brand color swatches at an oak table in a sunlit studio"
-                  class="about-media-img"
-                  referrerpolicy="no-referrer"
-                />
-              </figure>
-              <div class="about-caption-row">
-                <span class="about-caption-title">Senior Craft, Zero Handoff Gaps</span>
-                <span class="about-caption-meta">New York &middot; London &middot; Remote</span>
-              </div>
-            </div>
-
-            <!-- Right Column: Agency Story & Three Key Benefits -->
-            <div class="about-content">
-              <p class="section-kicker">About Our Studio</p>
-              <h2 id="about-heading" class="section-title">
-                Why Choose NOVA?
-              </h2>
-              <p class="about-intro">
-                NOVA is an independent digital agency built for teams that
-                refuse to blend in. We unite strategic clarity, enduring visual
-                craft, and disciplined execution so every website, brand system,
-                and campaign moves your business forward.
-              </p>
-
-              <ol class="benefits-list">
-                <li class="benefit-item">
-                  <span class="benefit-num" aria-hidden="true">01</span>
-                  <div class="benefit-body">
-                    <h3 class="benefit-title">Creative Thinking</h3>
-                    <p class="benefit-text">
-                      Original design systems and sharp positioning shaped
-                      around your audience—never recycled templates or fleeting
-                      visual clichés.
-                    </p>
-                  </div>
-                </li>
-
-                <li class="benefit-item">
-                  <span class="benefit-num" aria-hidden="true">02</span>
-                  <div class="benefit-body">
-                    <h3 class="benefit-title">User-Centered Design</h3>
-                    <p class="benefit-text">
-                      Every layout, typographic scale, and user journey is
-                      crafted for effortless readability, speed, and intuitive
-                      navigation on every screen.
-                    </p>
-                  </div>
-                </li>
-
-                <li class="benefit-item">
-                  <span class="benefit-num" aria-hidden="true">03</span>
-                  <div class="benefit-body">
-                    <h3 class="benefit-title">Results-Driven Approach</h3>
-                    <p class="benefit-text">
-                      We tie creative work to concrete commercial goals—higher
-                      conversion rates, stronger brand recall, and sustained
-                      inbound pipeline growth.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           5. TESTIMONIALS SECTION ("What Our Clients Say")
-           ================================================================= -->
-      <section
-        class="testimonials-section"
-        id="testimonials"
-        aria-labelledby="testimonials-heading"
-      >
-        <div class="container">
-          <div class="section-header section-header-split">
-            <div class="section-header-main">
-              <p class="section-kicker">Client Partnerships</p>
-              <h2 id="testimonials-heading" class="section-title">
-                What Our Clients Say
-              </h2>
-            </div>
-            <p class="section-intro">
-              Trusted by founders, product leaders, and marketing directors
-              building category-defining brands.
-            </p>
-          </div>
-
-          <div class="testimonials-grid">
-            <!-- Testimonial Card 1 -->
-            <article class="testimonial-card">
-              <div class="testimonial-top">
-                <div
-                  class="star-rating"
-                  aria-label="Rated 5 out of 5 stars"
-                  role="img"
-                >
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                </div>
-                <span class="testimonial-metric">+64% qualified inquiries</span>
-              </div>
-
-              <blockquote class="testimonial-quote">
-                &ldquo;Our legacy site no longer reflected the caliber of our
-                architecture practice. NOVA rebuilt our digital flagship from
-                the ground up, and qualified client inquiries rose 64% within
-                the first ninety days of launch.&rdquo;
-              </blockquote>
-
-              <div class="testimonial-author">
-                <div class="author-avatar-wrap">
-                  <img
-                    src="/src/assets/images/avatar_claire_beaumont_1795871943642.jpg"
-                    alt="Portrait of Claire Beaumont"
-                    class="author-avatar"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-                <div class="author-meta">
-                  <p class="author-name">Claire Beaumont</p>
-                  <p class="author-role">VP of Brand, Meridian Architecture</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Testimonial Card 2 -->
-            <article class="testimonial-card">
-              <div class="testimonial-top">
-                <div
-                  class="star-rating"
-                  aria-label="Rated 5 out of 5 stars"
-                  role="img"
-                >
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                </div>
-                <span class="testimonial-metric">-41% bounce rate</span>
-              </div>
-
-              <blockquote class="testimonial-quote">
-                &ldquo;Before working with NOVA, our brand identity felt
-                fragmented across web and pitch decks. Their team delivered a
-                cohesive visual system and crisp product site that cut bounce
-                rate by 41% before our Series B.&rdquo;
-              </blockquote>
-
-              <div class="testimonial-author">
-                <div class="author-avatar-wrap">
-                  <img
-                    src="/src/assets/images/avatar_marcus_chen_1795871944070.jpg"
-                    alt="Portrait of Marcus Chen"
-                    class="author-avatar"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-                <div class="author-meta">
-                  <p class="author-name">Marcus Chen</p>
-                  <p class="author-role">Co-Founder, Kestrel Financial</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Testimonial Card 3 -->
-            <article class="testimonial-card">
-              <div class="testimonial-top">
-                <div
-                  class="star-rating"
-                  aria-label="Rated 5 out of 5 stars"
-                  role="img"
-                >
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="#4169E1" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.78 4.8 17.52l.99-5.8-4.21-4.1 5.82-.85L10 1.5z" /></svg>
-                </div>
-                <span class="testimonial-metric">3.2x return on ad spend</span>
-              </div>
-
-              <blockquote class="testimonial-quote">
-                &ldquo;NOVA paired sharp campaign creative with fast, focused
-                landing pages. Within one quarter we achieved a 3.2x return on
-                ad spend while lowering our customer acquisition cost across
-                three European markets.&rdquo;
-              </blockquote>
-
-              <div class="testimonial-author">
-                <div class="author-avatar-wrap">
-                  <img
-                    src="/src/assets/images/avatar_hannah_lindqvist_1795871944706.jpg"
-                    alt="Portrait of Hannah Lindqvist"
-                    class="author-avatar"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-                <div class="author-meta">
-                  <p class="author-name">Hannah Lindqvist</p>
-                  <p class="author-role">Head of Growth, Solvay Acoustics</p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           6. CALL-TO-ACTION SECTION
-           ================================================================= -->
-      <section class="cta-section" id="contact" aria-labelledby="cta-heading">
-        <div class="container">
-          <div class="cta-panel">
-            <div class="cta-grid-pattern" aria-hidden="true"></div>
-            <div class="cta-content">
-              <p class="cta-kicker">Start a Conversation</p>
-              <h2 id="cta-heading" class="cta-title">
-                Ready to Build Something Amazing?
-              </h2>
-              <p class="cta-description">
-                Let&rsquo;s turn your vision into a digital experience that
-                stands out.
-              </p>
-              <div class="cta-actions">
-                <a href="#start-project" class="btn btn-cta btn-lg">
-                  Start Your Project
-                  <svg
-                    class="btn-arrow"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
                       stroke="currentColor"
-                      stroke-width="1.75"
+                      stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                    />
-                  </svg>
-                </a>
-                <a href="mailto:hello@novaagency.com" class="cta-email-link">
-                  hello@novaagency.com
-                </a>
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
 
-    <!-- ===================================================================
-         7. FOOTER
-         =================================================================== -->
-    <footer class="site-footer" id="footer">
-      <div class="container">
-        <div class="footer-grid">
-          <!-- Column 1: Brand Summary -->
-          <div class="footer-brand">
-            <a href="#home" class="brand-logo" aria-label="NOVA Home">
-              <svg
-                class="brand-mark"
-                width="28"
-                height="28"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect width="28" height="28" rx="7" fill="#101828" />
-                <path
-                  d="M8.5 19.5V8.5L19.5 19.5V8.5"
-                  stroke="#FFFFFF"
-                  stroke-width="2.4"
+            <div class="button-group">
+              <button type="submit" id="convert-btn" class="btn btn-primary">
+                <svg
+                  class="btn-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                />
-                <circle cx="19.5" cy="8.5" r="2.2" fill="#4169E1" />
-              </svg>
-              <span class="brand-name">NOVA</span>
-            </a>
-            <p class="footer-description">
-              A modern digital agency crafting high-performing websites,
-              distinctive brand identities, and measurable digital growth
-              strategies.
-            </p>
-          </div>
-
-          <!-- Column 2: Navigation Links -->
-          <div class="footer-col">
-            <h3 class="footer-heading">Navigation</h3>
-            <ul class="footer-links">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 3: Social Media -->
-          <div class="footer-col">
-            <h3 class="footer-heading">Social</h3>
-            <ul class="footer-links">
-              <li>
-                <a
-                  href="#footer"
-                  class="social-link"
-                  aria-label="NOVA on Instagram"
+                  aria-hidden="true"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span>Instagram</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#footer"
-                  class="social-link"
-                  aria-label="NOVA on LinkedIn"
+                  <path d="m16 3 4 4-4 4" />
+                  <path d="M20 7H4" />
+                  <path d="m8 21-4-4 4-4" />
+                  <path d="M4 17h16" />
+                </svg>
+                <span>Convert Temperature</span>
+              </button>
+
+              <button type="button" id="reset-btn" class="btn btn-secondary">
+                <svg
+                  class="btn-icon"
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="4" />
-                    <path d="M8 11v5" />
-                    <path d="M8 8v.01" />
-                    <path d="M12 16v-5" />
-                    <path d="M16 16v-3a2 2 0 0 0-4 0" />
-                  </svg>
-                  <span>LinkedIn</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#footer"
-                  class="social-link"
-                  aria-label="NOVA on Facebook"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                  <span>Facebook</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </form>
 
-          <!-- Column 4: Direct Contact -->
-          <div class="footer-col">
-            <h3 class="footer-heading">Get in Touch</h3>
-            <p class="footer-contact-note">
-              Have a project in mind? Write to our studio directly.
-            </p>
-            <a href="mailto:hello@novaagency.com" class="footer-email">
-              hello@novaagency.com
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p class="copyright-text">
-            &copy; 2026 NOVA Agency. All Rights Reserved.
-          </p>
-          <p class="footer-bottom-meta">
-            <span>Web Design</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>Branding</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>Digital Marketing</span>
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ===================================================================
-         PURE CSS :TARGET PROJECT INQUIRY MODAL (Zero JavaScript)
-         =================================================================== -->
-    <div
-      class="modal-overlay"
-      id="start-project"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-    >
-      <a
-        href="#contact"
-        class="modal-backdrop-close"
-        aria-label="Close project inquiry dialog"
-      ></a>
-      <div class="modal-card">
-        <div class="modal-header">
-          <div>
-            <p class="section-kicker">Project Inquiry</p>
-            <h2 id="modal-title" class="modal-title">Start Your Project</h2>
-          </div>
-          <a
-            href="#contact"
-            class="modal-close-btn"
-            aria-label="Close dialog"
+          <div
+            id="validation-message"
+            class="validation-banner"
+            role="alert"
+            aria-live="assertive"
+            hidden
           >
-            &times;
-          </a>
-        </div>
+            <svg
+              class="validation-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+            <span id="validation-text" class="validation-text"></span>
+          </div>
 
-        <p class="modal-subtitle">
-          Share a few details about your goals and our team will reply within
-          one business day.
-        </p>
-
-        <form
-          class="project-form"
-          action="mailto:hello@novaagency.com"
-          method="post"
-          enctype="text/plain"
-        >
-          <div class="form-row">
-            <div class="form-field">
-              <label for="client-name">Your Name</label>
-              <input
-                type="text"
-                id="client-name"
-                name="name"
-                placeholder="Alex Rivera"
-                required
-              />
+          <section
+            id="results-section"
+            class="results-section"
+            aria-labelledby="results-heading"
+            aria-live="polite"
+            hidden
+          >
+            <div class="results-header">
+              <h3 id="results-heading" class="results-title">Conversion Results</h3>
+              <p id="source-summary" class="results-source"></p>
             </div>
-            <div class="form-field">
-              <label for="client-email">Work Email</label>
-              <input
-                type="email"
-                id="client-email"
-                name="email"
-                placeholder="alex@company.com"
-                required
-              />
+
+            <div class="results-grid">
+              <article class="result-card" data-unit="celsius">
+                <div class="result-card-top">
+                  <span class="result-unit-name">Celsius</span>
+                  <span class="result-unit-icon" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+                      <path d="M12 12v6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="result-reading">
+                  <output id="result-celsius" class="result-value" for="temperature-input unit-select"></output>
+                  <span class="result-symbol">°C</span>
+                </div>
+                <p id="meta-celsius" class="result-meta"></p>
+              </article>
+
+              <article class="result-card" data-unit="fahrenheit">
+                <div class="result-card-top">
+                  <span class="result-unit-name">Fahrenheit</span>
+                  <span class="result-unit-icon" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+                      <path d="M12 9v9" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="result-reading">
+                  <output id="result-fahrenheit" class="result-value" for="temperature-input unit-select"></output>
+                  <span class="result-symbol">°F</span>
+                </div>
+                <p id="meta-fahrenheit" class="result-meta"></p>
+              </article>
+
+              <article class="result-card" data-unit="kelvin">
+                <div class="result-card-top">
+                  <span class="result-unit-name">Kelvin</span>
+                  <span class="result-unit-icon" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v3" />
+                      <path d="M12 19v3" />
+                      <path d="m4.93 4.93 2.12 2.12" />
+                      <path d="m16.95 16.95 2.12 2.12" />
+                      <path d="M2 12h3" />
+                      <path d="M19 12h3" />
+                      <path d="m6.34 17.66-1.41 1.41" />
+                      <path d="m19.07 4.93-2.12 2.12" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="result-reading">
+                  <output id="result-kelvin" class="result-value" for="temperature-input unit-select"></output>
+                  <span class="result-symbol">K</span>
+                </div>
+                <p id="meta-kelvin" class="result-meta"></p>
+              </article>
             </div>
-          </div>
+          </section>
+        </section>
+      </main>
 
-          <div class="form-field">
-            <label for="project-service">Primary Service</label>
-            <select id="project-service" name="service" required>
-              <option value="Web Design">Web Design</option>
-              <option value="Branding & Identity">Branding &amp; Identity</option>
-              <option value="Digital Marketing">Digital Marketing</option>
-              <option value="Full Digital Partnership">
-                Full Digital Partnership
-              </option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="project-brief">Project Overview</label>
-            <textarea
-              id="project-brief"
-              name="brief"
-              rows="3"
-              placeholder="Tell us about your timeline, goals, and what you are building..."
-              required
-            ></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-lg">
-              Send Project Brief
-            </button>
-            <a href="#contact" class="btn btn-outline btn-lg">Cancel</a>
-          </div>
-        </form>
-      </div>
+      <footer class="site-footer">
+        <p class="footer-brand">Temperature Converter</p>
+        <p class="footer-tagline">A simple and accurate temperature conversion tool.</p>
+        <p class="footer-copy">&copy; 2026 Temperature Converter. All rights reserved.</p>
+      </footer>
     </div>
+
+    <script type="module" src="./script.js"></script>
   </body>
 </html>

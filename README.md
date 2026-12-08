@@ -1,36 +1,20 @@
-# NOVA – Modern Digital Agency
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-A modern, responsive digital agency website designed to showcase digital services, creative solutions, technology capabilities, and business growth opportunities.
+# Run and deploy your AI Studio app
 
-## Project Overview
+This contains everything you need to run your app locally.
 
-NOVA is a modern digital agency website featuring a clean interface, contemporary design elements, responsive layouts, and engaging visual interactions. The project demonstrates how a professional digital agency can present its services and establish a strong online presence.
+View your app in AI Studio: https://ai.studio/apps/70fb6bba-3141-4dd0-ae97-20af32fe2c74
 
-## Features
+## Run Locally
 
-- Modern and professional website design
-- Responsive layout for desktop, tablet, and mobile devices
-- Dedicated sections for agency services
-- Interactive website elements and navigation
-- Contemporary typography and visual presentation
-- Contact and business inquiry section
-- Optimized asset organization
-
-## Technologies Used
-
-The project includes the following technologies and tools:
-
-- HTML5
-- CSS3
-- JavaScript
-- React
-- TypeScript
-- Vite
-
-*Note: The final deployed version should accurately reflect the technologies used in its actual implementation.*
-5. Open the local URL displayed in your terminal.
+**Prerequisites:**  Node.js
 
 
----
-
-*Building modern digital experiences through technology, creativity, and innovation.*
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

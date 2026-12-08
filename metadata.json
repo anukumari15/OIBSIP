@@ -1,6 +1,6 @@
 {
-  "name": "NOVA – Modern Digital Agency",
-  "description": "NOVA is a modern digital agency crafting high-converting websites, memorable brand identities, and results-driven digital marketing experiences.",
+  "name": "Temperature Converter",
+  "description": "Convert temperatures between Celsius, Fahrenheit and Kelvin with this free, accurate and easy-to-use online temperature converter.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
